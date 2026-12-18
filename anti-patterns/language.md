@@ -3,7 +3,7 @@ file: anti-patterns/language.md
 tags: [vocabulary, ai-isms, register, idiom, hedging]
 affects: all
 severity_default: high
-pattern_count: 13
+pattern_count: 16
 ---
 
 # Language Anti-Patterns
@@ -231,4 +231,61 @@ _Tags: meta-commentary, hedging · Affects: all · Severity: moderate_
 It's worth noting that the team grew from 14 to 87 in six months.
 // After
 The team grew from 14 to 87 in six months.
+```
+
+---
+
+## Converse Restatement
+_Tags: ai-isms, restatement, split-contrast · Affects: all (especially status updates and technical reports) · Severity: high_
+
+**What it is**: A rule stated once, then stated again from the other side in its own sentence. "Any account without a billing override keeps its default plan. Only enterprise accounts get an override." Both sentences carry one fact. The second often opens with "Only" or "Everything else" and reads as reassurance. It shows up most after a writer bans the "not X, but Y" frame: the contrast survives, split into two positive sentences.
+
+**Why it fails**: The reader checks that the two sentences agree, then finds they say the same thing. Length doubles with no new case, and the writer never decided which side the reader needs.
+
+**Fix**: Say the side the reader acts on, once. Keep both sides only when each one carries a different condition the reader has to handle.
+
+```
+// AI default
+For those columns, any account without a billing override keeps its default plan. Only enterprise accounts get an override.
+
+// Direct
+In those columns, enterprise accounts now use their billing override.
+```
+
+---
+
+## Hidden Actor
+_Tags: ai-isms, voice, agency · Affects: all (especially status updates and technical reports) · Severity: high_
+
+**What it is**: A decision or an action written with a thing as the subject, so nobody appears to have done it. "A test run settles that." "The checklist stays in the backlog." "The fix lands in the next build." Someone chose to leave the checklist where it was, and someone still has to run the test. The sentence hides both.
+
+**Why it fails**: The reader cannot tell what was decided, who decided it, or what is still owed. In a status update it dresses a pending task as a settled fact.
+
+**Fix**: Name who acts. If the writer made the call, say so and give the reason. If work remains, say who does it and what result would answer the question.
+
+```
+// AI default
+The two PLAT-412 lines are unchanged, so the checklist stays in the backlog.
+
+// Direct
+I left the PLAT-412 checklist in the backlog because the sprint board already links to it.
+```
+
+---
+
+## Unanchored Reference
+_Tags: ai-isms, voice, context-leak · Affects: all (especially status updates and technical reports) · Severity: high_
+
+**What it is**: A definite noun phrase for something the reader never saw introduced. "The ledger files," "the retry loop," "the two PLAT-412 lines," "everyone else." The writer's working context holds these; the page does not. Labels coined during the work, such as a nickname for a file, a loop, or a group of rows, leak out as if they were shared vocabulary.
+
+**Why it fails**: Each one sends the reader looking for an antecedent that is missing. Prose built on private referents reads as precise to the writer and as a puzzle to everyone else.
+
+**Fix**: On first mention, say what the thing is or use its real name: the file path, the ticket title, the function name. Then reread the passage as someone who saw none of the earlier work.
+
+```
+// AI default
+The change adds steps only inside the retry loop, and touches three columns in the ledger files.
+
+// Direct
+The change adds two steps to the retry loop in `sync_accounts()` and changes three columns in the nightly ledger exports (`ledger_*.csv`).
 ```

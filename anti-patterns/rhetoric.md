@@ -3,7 +3,7 @@ file: anti-patterns/rhetoric.md
 tags: [rhetoric, voice, hedging, framing, register]
 affects: all
 severity_default: high
-pattern_count: 8
+pattern_count: 10
 ---
 
 # Rhetoric Anti-Patterns
@@ -107,3 +107,33 @@ _Tags: rhetoric, voice, motivational · Affects: business-book, popular-nonficti
 **Why it fails**: The hortatory ending is an admission that the prose didn't trust the reader to draw the conclusion themselves. It's also the most-mocked move in the genre.
 
 **Fix**: End on a specific image, a darkest case, an open question, or simply stop. The reader will infer the call-to-action; let them.
+
+---
+
+## Verdict Kicker
+_Tags: closer, ai-tell, false-finality · Affects: all (especially status updates and technical reports) · Severity: high_
+
+**What it is**: A short sentence after the substance that declares the matter handled. "A test run settles that." "That's the whole fix." "Nothing else needs to change." It is usually five words or fewer, with an abstract subject and a "that" or "it" pointing back at the previous sentence. It is the technical-writing cousin of the aphorism closer.
+
+**Why it fails**: It adds finality and no information. It often hides open work too: "a test run settles that" means the test has not run and the answer is unknown.
+
+**Fix**: Cut it. If it stands in for a next step, write the step: who does it and what result would settle the question.
+
+```
+// AI default
+What's left is confirming the ledger files come out byte-for-byte the same for every other account. A test run settles that.
+
+// Direct
+I haven't confirmed the ledger files are byte-for-byte the same for every other account yet. I'll diff them after the next test export.
+```
+
+---
+
+## Null-Change Report
+_Tags: rhetoric, status-update, padding · Affects: all (especially status updates and technical reports) · Severity: moderate_
+
+**What it is**: Reporting what did not change, often with a "so" that turns the non-change into a conclusion. "The two config lines are unchanged, so the checklist stays where it is." "Nothing else in the module moves." The update fills with confirmations nobody asked for.
+
+**Why it fails**: A reader of a report scans for what changed. Non-changes dilute that, and the "so" clause wraps a choice (leaving something alone) in the grammar of a consequence.
+
+**Fix**: Report changes. Mention a non-change only when the reader expected one, and then state it as a decision with its reason.
