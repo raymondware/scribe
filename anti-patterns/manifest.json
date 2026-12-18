@@ -374,6 +374,61 @@
       "anchor": "the-concluding-hortatory",
       "personas": ["business-book", "popular-nonfiction", "memoir"],
       "site_signals": ["chapter", "any"]
+    },
+    {
+      "id": "converse-restatement",
+      "title": "Converse Restatement",
+      "categories": ["ai-isms", "restatement", "rhetoric"],
+      "tags": ["split-contrast", "only-reassurance", "ai-default"],
+      "severity_default": "high",
+      "source_file": "anti-patterns/language.md",
+      "anchor": "converse-restatement",
+      "personas": ["all"],
+      "site_signals": ["any"]
+    },
+    {
+      "id": "hidden-actor",
+      "title": "Hidden Actor",
+      "categories": ["ai-isms", "voice"],
+      "tags": ["agentless-decision", "status-update", "ai-default"],
+      "severity_default": "high",
+      "source_file": "anti-patterns/language.md",
+      "anchor": "hidden-actor",
+      "personas": ["all"],
+      "site_signals": ["any"]
+    },
+    {
+      "id": "unanchored-reference",
+      "title": "Unanchored Reference",
+      "categories": ["ai-isms", "voice"],
+      "tags": ["context-leak", "private-referent", "ai-default"],
+      "severity_default": "high",
+      "source_file": "anti-patterns/language.md",
+      "anchor": "unanchored-reference",
+      "personas": ["all"],
+      "site_signals": ["any"]
+    },
+    {
+      "id": "verdict-kicker",
+      "title": "Verdict Kicker",
+      "categories": ["ai-isms", "closer", "rhetoric"],
+      "tags": ["false-finality", "one-line-closer", "ai-default"],
+      "severity_default": "high",
+      "source_file": "anti-patterns/rhetoric.md",
+      "anchor": "verdict-kicker",
+      "personas": ["all"],
+      "site_signals": ["any"]
+    },
+    {
+      "id": "null-change-report",
+      "title": "Null-Change Report",
+      "categories": ["rhetoric", "structure"],
+      "tags": ["status-update", "padding"],
+      "severity_default": "moderate",
+      "source_file": "anti-patterns/rhetoric.md",
+      "anchor": "null-change-report",
+      "personas": ["all"],
+      "site_signals": ["any"]
     }
   ]
 }
